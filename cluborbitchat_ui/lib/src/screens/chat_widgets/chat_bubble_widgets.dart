@@ -255,11 +255,9 @@ class _TypingBubble extends StatelessWidget {
         ),
         child: Container(
           margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+          // No box: the text and dots use the theme's text colour, so they read on the chat's
+          // own background in every theme (a fixed navy box stood out on the light one).
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1A273A),
-            borderRadius: BorderRadius.circular(14),
-          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

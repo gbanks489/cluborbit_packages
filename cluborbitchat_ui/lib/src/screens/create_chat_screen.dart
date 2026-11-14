@@ -17,7 +17,11 @@ const Color _groupAvatarForegroundColor = Color(0xFFADB4BA);
 const String _clubOrbitRoomsDeepLink = 'cluborbit://rooms';
 
 class CreateChatScreen extends StatefulWidget {
-  const CreateChatScreen({super.key});
+  const CreateChatScreen({this.onFindClubs, super.key});
+
+  /// What the "find clubs, groups..." tile does. The main Club Orbit app passes this to open its
+  /// own Search screen; left null (Club Messenger), the tile deep-links out to Club Orbit.
+  final void Function(BuildContext context)? onFindClubs;
 
   @override
   State<CreateChatScreen> createState() => _CreateChatScreenState();
@@ -383,12 +387,7 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
               focusNode: _membersFocusNode,
               onChanged: _handleGroupMemberInputChanged,
               cursorColor: PlayerUiSignalTheme.text,
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                color: PlayerUiSignalTheme.text,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
+              style: ClubOrbitSearchStyle.inputStyle(context),
               decoration: InputDecoration(
                 isDense: true,
                 filled: true,
@@ -397,12 +396,7 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 disabledBorder: InputBorder.none,
-                hintText: 'Search users',
-                hintStyle: TextStyle(
-                  color: PlayerUiSignalTheme.text.withAlpha(179),
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w500,
-                ),
+                hint: ClubOrbitSearchStyle.hint(context, subject: 'users'),
               ),
             ),
           ),
@@ -417,12 +411,7 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
         controller: _dmUserController,
         onChanged: _handleDirectMessageInputChanged,
         cursorColor: PlayerUiSignalTheme.text,
-        style: TextStyle(
-          fontFamily: 'Poppins',
-          color: PlayerUiSignalTheme.text,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
+        style: ClubOrbitSearchStyle.inputStyle(context),
         decoration: InputDecoration(
           isDense: true,
           filled: true,
@@ -431,12 +420,7 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
           disabledBorder: InputBorder.none,
-          hintText: 'Search users',
-          hintStyle: TextStyle(
-            color: PlayerUiSignalTheme.text.withAlpha(179),
-            fontFamily: 'Poppins',
-            fontWeight: FontWeight.w500,
-          ),
+          hint: ClubOrbitSearchStyle.hint(context, subject: 'users'),
         ),
       ),
     );
@@ -454,7 +438,7 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(Icons.search, color: PlayerUiSignalTheme.text.withAlpha(179), size: 20),
+          ClubOrbitSearchStyle.icon(context, size: 20),
           const SizedBox(width: 10),
           Expanded(child: child),
         ],
@@ -462,14 +446,24 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
     );
   }
 
+  void _onClubOrbitTileTap() {
+    final onFindClubs = widget.onFindClubs;
+    if (onFindClubs != null) {
+      onFindClubs(context);
+    } else {
+      unawaited(_openClubOrbitRooms());
+    }
+  }
+
   Widget _buildClubOrbitPromoTile() {
+    final inMainApp = widget.onFindClubs != null;
     return Material(
       color: Colors.transparent,
       child: InkWell(
         borderRadius: BorderRadius.circular(22),
         onTap: _creatingGroup || _creatingDirectMessage
             ? null
-            : () => unawaited(_openClubOrbitRooms()),
+            : _onClubOrbitTileTap,
         child: Ink(
           decoration: BoxDecoration(
             gradient: const LinearGradient(
@@ -494,10 +488,12 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
                 Container(
                   width: 62,
                   height: 62,
+                  // Fixed white on every theme (the tile is always navy), so the logo always
+                  // reads as the white swirl on its navy disc - including on Light.
                   decoration: BoxDecoration(
-                    color: PlayerUiSignalTheme.text,
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: PlayerUiSignalTheme.text.withAlpha(44)),
+                    border: Border.all(color: Colors.white.withAlpha(44)),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Padding(
@@ -522,18 +518,22 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Join a club in Club Orbit',
-                        style: TextStyle(
-                          color: PlayerUiSignalTheme.text,
+                        inMainApp
+                            ? 'Find clubs, groups and more'
+                            : 'Join a club in Club Orbit',
+                        style: const TextStyle(
+                          color: Colors.white,
                           fontFamily: 'Poppins',
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      SizedBox(height: 4),
+                      const SizedBox(height: 4),
                       Text(
-                        'Open the main app to explore club rooms, clubs, and communities.',
-                        style: TextStyle(
+                        inMainApp
+                            ? 'Search to explore club rooms, clubs, and communities.'
+                            : 'Open the main app to explore club rooms, clubs, and communities.',
+                        style: const TextStyle(
                           color: Color(0xFFD8E2EF),
                           fontFamily: 'Poppins',
                           fontSize: 12,
@@ -553,18 +553,20 @@ class _CreateChatScreenState extends State<CreateChatScreen> {
                     color: const Color(0xFFF9CC0B),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Column(
+                  child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Icons.open_in_new_rounded,
+                        inMainApp
+                            ? Icons.search_rounded
+                            : Icons.open_in_new_rounded,
                         size: 18,
-                        color: Color(0xFF0B1224),
+                        color: const Color(0xFF0B1224),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        'Open',
-                        style: TextStyle(
+                        inMainApp ? 'Search' : 'Open',
+                        style: const TextStyle(
                           color: Color(0xFF0B1224),
                           fontFamily: 'Poppins',
                           fontSize: 11,

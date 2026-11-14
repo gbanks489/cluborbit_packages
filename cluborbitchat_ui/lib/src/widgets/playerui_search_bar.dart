@@ -8,7 +8,7 @@ class PlayerUiSearchBar extends StatefulWidget {
     super.key,
     this.controller,
     this.onChanged,
-    this.title = 'chats and users',
+    this.title = 'Users and Chats',
     this.accentColor,
     this.debounceDuration = const Duration(milliseconds: 220),
     this.trailing,
@@ -17,7 +17,8 @@ class PlayerUiSearchBar extends StatefulWidget {
   final TextEditingController? controller;
   final ValueChanged<String>? onChanged;
   final String title;
-  /// The search icon and the [title] colour; the theme's accent by default.
+  /// The search icon's colour; the theme's accent by default. ([title] is always the map bar's
+  /// blue - ClubOrbitSearchStyle.)
   final Color? accentColor;
   final Duration debounceDuration;
 
@@ -91,12 +92,7 @@ class _PlayerUiSearchBarState extends State<PlayerUiSearchBar> {
           onChanged: _emitChanged,
           cursorColor: palette.text,
           selectionControls: MaterialTextSelectionControls(),
-          style: TextStyle(
-            fontFamily: 'Poppins',
-            color: palette.text,
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          style: ClubOrbitSearchStyle.inputStyle(context),
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
             prefixIcon: Icon(Icons.search, color: accent),
@@ -122,21 +118,20 @@ class _PlayerUiSearchBarState extends State<PlayerUiSearchBar> {
           IgnorePointer(
             child: Padding(
               padding: const EdgeInsets.only(left: 56),
-              child: RichText(
-                text: TextSpan(
-                  style: const TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
+              // The map search bar's hint font and colours (ClubOrbitSearchStyle).
+              // Text.rich, not RichText: it follows the device's text size like the other search
+              // bars' hints (RichText ignores it, so this one looked smaller).
+              child: Text.rich(
+                TextSpan(
                   children: [
+                    // Two lines, as the map's search bar: "Search" over what's searched for.
                     TextSpan(
-                      text: 'Search ',
-                      style: TextStyle(color: palette.text),
+                      text: 'Search\n',
+                      style: ClubOrbitSearchStyle.hintStyle(context),
                     ),
                     TextSpan(
                       text: widget.title,
-                      style: TextStyle(color: accent),
+                      style: ClubOrbitSearchStyle.hintAccentStyle(context),
                     ),
                   ],
                 ),

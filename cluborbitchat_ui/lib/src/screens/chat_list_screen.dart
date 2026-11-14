@@ -781,7 +781,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     children: [
                       PlayerUiSearchBar(
                         onChanged: controller.updateSearchQuery,
-                        title: 'users and chats',
+                        title: 'Users and Chats',
                         accentColor: PlayerUiSignalTheme.primaryDarkColor,
                         // The account avatar sits in the search bar, as on the app's other tabs.
                         trailing: Builder(
@@ -1515,7 +1515,7 @@ class _ChatListSyncOverlay extends StatelessWidget {
               IgnorePointer(
                 child: Opacity(
                   opacity: 0.98,
-                  child: const PlayerUiSearchBar(title: 'users and chats'),
+                  child: const PlayerUiSearchBar(title: 'Users and Chats'),
                 ),
               ),
               const SizedBox(height: 16),

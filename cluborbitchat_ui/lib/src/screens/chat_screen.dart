@@ -5751,11 +5751,10 @@ class _ForwardChatPickerScreenState extends State<_ForwardChatPickerScreen> {
                 });
               },
               cursorColor: PlayerUiSignalTheme.text,
-              style: TextStyle(color: PlayerUiSignalTheme.text),
+              style: ClubOrbitSearchStyle.inputStyle(context),
               decoration: InputDecoration(
-                hintText: 'Search chats',
-                hintStyle: TextStyle(color: PlayerUiSignalTheme.text.withAlpha(179)),
-                prefixIcon: Icon(Icons.search, color: PlayerUiSignalTheme.text.withAlpha(179)),
+                hint: ClubOrbitSearchStyle.hint(context, subject: 'chats'),
+                prefixIcon: ClubOrbitSearchStyle.icon(context),
                 filled: true,
                 fillColor: PlayerUiSignalTheme.secondaryColor.withAlpha(180),
                 border: OutlineInputBorder(
