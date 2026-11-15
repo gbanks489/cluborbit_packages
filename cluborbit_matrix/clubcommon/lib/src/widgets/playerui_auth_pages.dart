@@ -575,6 +575,9 @@ class _PlayerUiSignupPageState extends State<PlayerUiSignupPage> {
       initialDate: _dob,
       firstDate: DateTime(1930, 1, 1),
       lastDate: DateTime.now(),
+      helpText: 'Date of birth',
+      // Same as the app's date picker (showAppDatePicker): calendar only.
+      initialEntryMode: DatePickerEntryMode.calendarOnly,
     );
     if (selected != null && mounted) {
       setState(() {
