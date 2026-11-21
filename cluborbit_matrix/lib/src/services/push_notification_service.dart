@@ -594,21 +594,12 @@ class PushNotificationService {
     final membership = _membershipFromMessage(message);
     final String effectiveTitle;
     final String effectiveBody;
-    if (membership == 'invite') {
-      effectiveTitle = effectiveRoomName.isNotEmpty
-          ? 'Invited to $effectiveRoomName'
-          : 'New room invitation';
-      final sender = (message.data['sender_display_name'] ?? '')
-          .toString()
-          .trim();
-      effectiveBody = sender.isNotEmpty
-          ? '$sender invited you to this room'
-          : 'You have been invited to this room';
-    } else if (membership == 'join') {
-      effectiveTitle = effectiveRoomName.isNotEmpty
-          ? 'Joined $effectiveRoomName'
-          : 'You joined a room';
-      effectiveBody = 'Tap to open the chat';
+    if (membership != null) {
+      // Joining a place or group: ClubOrbit's own account invites you to its chat (then joins
+      // you) - shown as joining it. Anyone else's invite says who asked you in.
+      effectiveTitle =
+          effectiveRoomName.isNotEmpty ? effectiveRoomName : 'ClubOrbit';
+      effectiveBody = _membershipBody(message, membership);
     } else {
       final conversationTitle = _notificationSubText(message).trim().isNotEmpty
           ? _notificationSubText(message).trim()
@@ -1045,15 +1036,9 @@ class PushNotificationService {
   static String _notificationTitle(RemoteMessage message) {
     if (_isLikelyMatrixNotification(message)) {
       final membership = _membershipFromMessage(message);
-      if (membership == 'invite') {
+      if (membership != null) {
         final roomName = (message.data['room_name'] ?? '').toString().trim();
-        return roomName.isNotEmpty
-            ? 'Invited to $roomName'
-            : 'New room invitation';
-      }
-      if (membership == 'join') {
-        final roomName = (message.data['room_name'] ?? '').toString().trim();
-        return roomName.isNotEmpty ? 'Joined $roomName' : 'You joined a room';
+        return roomName.isNotEmpty ? roomName : 'ClubOrbit';
       }
       final sender = (message.data['sender_display_name'] ?? '')
           .toString()
@@ -1528,16 +1513,8 @@ class PushNotificationService {
 
     // Friendly body for membership events.
     final membership = _membershipFromMessage(message);
-    if (membership == 'invite') {
-      final sender = (message.data['sender_display_name'] ?? '')
-          .toString()
-          .trim();
-      return sender.isNotEmpty
-          ? '$sender invited you to this room'
-          : 'You have been invited to this room';
-    }
-    if (membership == 'join') {
-      return 'Tap to open the chat';
+    if (membership != null) {
+      return _membershipBody(message, membership);
     }
 
     final dataBody = (message.data['body'] ?? '').toString().trim();
@@ -1655,6 +1632,18 @@ class PushNotificationService {
       roomAvatarUrl: resolvedRoomAvatarUrl,
       roomName: resolvedRoomName,
     );
+  }
+
+  /// The text for a membership push: "You joined the chat" when ClubOrbit's own account added
+  /// you (joining a place or group), or who invited you.
+  static String _membershipBody(RemoteMessage message, String membership) {
+    final sender = (message.data['sender'] ?? '').toString().trim();
+    final fromPerson = membership == 'invite' &&
+        sender.isNotEmpty &&
+        !sender.startsWith('@cluborbit:');
+    if (!fromPerson) return 'You joined the chat';
+    final who = (message.data['sender_display_name'] ?? '').toString().trim();
+    return '${who.isNotEmpty ? who : 'Someone'} invited you to the chat';
   }
 
   /// Returns the `membership` string from the message content if this is a

@@ -83,7 +83,12 @@ class _PlayerUiSearchBarState extends State<PlayerUiSearchBar> {
     // A solid fill sets the field apart from the background: the theme's input colour on dark
     // themes, a light grey on white.
     final fill = palette.isDark ? palette.input : palette.surface;
-    return Stack(
+    // Not stretched across an iPad: at most 600 wide, centred (as the app's search bars).
+    return Center(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 600),
+        child: Stack(
       alignment: Alignment.centerLeft,
       children: [
         TextField(
@@ -139,6 +144,8 @@ class _PlayerUiSearchBarState extends State<PlayerUiSearchBar> {
             ),
           ),
       ],
+    ),
+      ),
     );
   }
 }
