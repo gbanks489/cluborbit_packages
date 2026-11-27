@@ -474,13 +474,14 @@ class _ImageBatchComposerSheetState extends State<_ImageBatchComposerSheet> {
             constraints: const BoxConstraints(
               minHeight: _ComposerIconButton.size,
             ),
+            // The theme's colours, like the message box (white was unreadable on the Light theme).
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
+              color: PlayerUiSignalTheme.text.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: focused
                     ? const Color(0xFF38BDF8).withValues(alpha: 0.5)
-                    : Colors.white.withValues(alpha: 0.08),
+                    : PlayerUiSignalTheme.text.withValues(alpha: 0.08),
               ),
             ),
             child: TextField(
@@ -496,7 +497,7 @@ class _ImageBatchComposerSheetState extends State<_ImageBatchComposerSheet> {
                 fontFamily: widget.fontFamily,
                 fontSize: 14,
                 height: 1.35,
-                color: const Color(0xFFF1F5F9),
+                color: PlayerUiSignalTheme.text,
               ),
               decoration: InputDecoration(
                 hintText: 'Add a caption...',
@@ -512,7 +513,7 @@ class _ImageBatchComposerSheetState extends State<_ImageBatchComposerSheet> {
                 hintStyle: TextStyle(
                   fontFamily: widget.fontFamily,
                   fontSize: 14,
-                  color: const Color(0xFF64748B),
+                  color: PlayerUiSignalTheme.textMuted,
                 ),
               ),
             ),
@@ -522,7 +523,7 @@ class _ImageBatchComposerSheetState extends State<_ImageBatchComposerSheet> {
         _ComposerIconButton(
           icon: Icons.send_rounded,
           fillColor: widget.sendColor,
-          iconColor: Colors.white,
+          iconColor: _readableOn(widget.sendColor),
           onPressed: () => Navigator.of(context).pop(_captionController.text),
         ),
       ],
@@ -552,7 +553,7 @@ class _ImageBatchComposerSheetState extends State<_ImageBatchComposerSheet> {
               height: 4,
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: PlayerUiSignalTheme.text.withValues(alpha: 0.24),
                 borderRadius: BorderRadius.circular(999),
               ),
             ),
@@ -562,8 +563,8 @@ class _ImageBatchComposerSheetState extends State<_ImageBatchComposerSheet> {
                 _videoController != null
                     ? 'Video'
                     : 'Selected images (${widget.images.length})',
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: PlayerUiSignalTheme.text,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),

@@ -97,6 +97,11 @@ class _LinkPreviewData {
   final String? siteName;
 }
 
+/// Text or an icon that reads on [background]: near-black on light colours (e.g. the Light
+/// theme's pale yellow bubble), white on dark ones.
+Color _readableOn(Color background) =>
+    background.computeLuminance() > 0.5 ? const Color(0xFF0F172A) : Colors.white;
+
 class _ChatAppearance {
   const _ChatAppearance({
     required Color myBubbleColor,
@@ -3059,7 +3064,8 @@ class _ChatScreenState extends State<ChatScreen> {
                         : replyBody,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: Colors.white70),
+                    // Like the reply's name above: readable on the Light theme's bubbles too.
+                    style: TextStyle(fontSize: 12, color: PlayerUiSignalTheme.text.withAlpha(179)),
                   ),
                 ),
               ],
@@ -4577,12 +4583,14 @@ class _ChatScreenState extends State<ChatScreen> {
                                           textCapitalization:
                                               TextCapitalization.sentences,
                                           cursorColor: const Color(0xFF38BDF8),
+                                          // The theme's text colour - black on the Light
+                                          // theme (it was always near-white, unreadable there).
                                           style: TextStyle(
                                             fontFamily:
                                                 _appearance.messageFontFamily,
                                             fontSize: 14,
                                             height: 1.35,
-                                            color: const Color(0xFFF1F5F9),
+                                            color: PlayerUiSignalTheme.text,
                                           ),
                                           decoration: InputDecoration(
                                             hintText: _editTargetMessage != null
@@ -4602,7 +4610,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                               fontFamily:
                                                   _appearance.messageFontFamily,
                                               fontSize: 14,
-                                              color: const Color(0xFF64748B),
+                                              color: PlayerUiSignalTheme.textMuted,
                                             ),
                                           ),
                                           onChanged: (value) {
@@ -4650,7 +4658,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                         ? Icons.check_rounded
                                         : Icons.send_rounded,
                                     fillColor: _appearance.myBubbleColor,
-                                    iconColor: Colors.white,
+                                    iconColor: _readableOn(_appearance.myBubbleColor),
                                     onPressed: value.text.trim().isEmpty
                                         ? null
                                         : () async {
