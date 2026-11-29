@@ -121,6 +121,8 @@ class ChatController extends ChangeNotifier {
   List<ChatParticipant> _searchedUsers = const <ChatParticipant>[];
   List<ChatMessage> _messages = const <ChatMessage>[];
   List<ChatParticipant> _participants = const <ChatParticipant>[];
+  bool _participantsLoading = false;
+  String? _participantsError;
   List<ChatRoomFile> _roomFiles = const <ChatRoomFile>[];
   bool _roomFilesBusy = false;
   List<ChatParticipant> _typingUsers = const <ChatParticipant>[];
@@ -303,6 +305,13 @@ class ChatController extends ChangeNotifier {
 
   List<ChatMessage> get messages => _messages;
   List<ChatParticipant> get participants => _participants;
+
+  /// True while the chat details screen is (re)loading the member list.
+  bool get participantsLoading => _participantsLoading;
+
+  /// Why the member list couldn't be loaded, or null. Lets the details screen say so (with a
+  /// retry) instead of showing "Loading members…" for ever.
+  String? get participantsError => _participantsError;
 
   /// Files admins posted to the active chat's details (newest first).
   List<ChatRoomFile> get roomFiles => _roomFiles;
@@ -1346,19 +1355,54 @@ class ChatController extends ChangeNotifier {
     }
   }
 
+  /// The room's members, fresh from the server. The server can only list them for someone in the
+  /// room, so if the first try is refused and the user still has a pending invite (e.g. the
+  /// server added them to a group chat but the app never accepted it), the invite is accepted and
+  /// the list asked for again.
+  Future<List<ChatParticipant>> _loadParticipantsJoiningIfInvited(
+    String roomId,
+  ) async {
+    try {
+      return await _matrixService.getRoomParticipants(
+        roomId,
+        forceRefresh: true,
+      );
+    } catch (error) {
+      if (!_isMembershipError(error)) rethrow;
+      // Only for a pending invite - never re-join a chat the user was removed from.
+      final invited = _threads.any((t) => t.id == roomId && t.isInvited);
+      if (!invited) rethrow;
+      final joined = await _matrixService.joinRoomIfInvited(roomId);
+      if (!joined) rethrow;
+      return _matrixService.getRoomParticipants(roomId, forceRefresh: true);
+    }
+  }
+
   Future<void> refreshChatDetails() async {
     final roomId = _activeRoomId;
     if (roomId == null) {
       return;
     }
+    _participantsLoading = true;
+    _participantsError = null;
+    notifyListeners();
     try {
-      _participants = await _matrixService.getRoomParticipants(roomId);
+      // Always fetched fresh: a cached list can be out of date (or empty) when members changed
+      // on the server since the chat was opened.
+      _participants = await _loadParticipantsJoiningIfInvited(roomId);
+      if (_participants.isEmpty) {
+        _participantsError = 'No members found in this chat.';
+      }
     } catch (error) {
       debugPrint(
         '[ChatController.refreshChatDetails] participants error=$error',
       );
-      _reportError(error.toString());
       _participants = const <ChatParticipant>[];
+      _participantsError = _isMembershipError(error)
+          ? "You're not a member of this chat any more, so its members can't be shown."
+          : "Couldn't load the members.";
+    } finally {
+      _participantsLoading = false;
     }
 
     try {

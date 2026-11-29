@@ -320,12 +320,29 @@ class _ChatDetailsScreenState extends State<ChatDetailsScreen> {
         if (participants.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: Text(
-              'Loading members…',
-              style: TextStyle(
-                fontSize: 12,
-                color: PlayerUiSignalTheme.textMuted,
-              ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    controller.participantsLoading ||
+                            controller.participantsError == null
+                        ? 'Loading members…'
+                        : controller.participantsError!,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: PlayerUiSignalTheme.textMuted,
+                    ),
+                  ),
+                ),
+                if (!controller.participantsLoading &&
+                    controller.participantsError != null)
+                  TextButton(
+                    onPressed: () => unawaited(
+                      controller.refreshChatDetails().catchError((_) {}),
+                    ),
+                    child: const Text('Try again'),
+                  ),
+              ],
             ),
           ),
         for (final participant in participants)
