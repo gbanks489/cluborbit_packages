@@ -4899,16 +4899,23 @@ class MatrixRestService {
     // A room joined since the last full sync (e.g. the chat of a club, group or event just
     // created or joined) often arrives without its name/avatar state in an incremental sync, so
     // it showed as its raw room id until the next full sync. Fetch the state for those rooms now.
-    for (final entry in joined.entries) {
-      final roomId = entry.key.toString();
+    // Every joined room still without a name, not just those in this sync: if the first fetch
+    // came too early (e.g. before the join finished), a quiet new room never appeared in a sync
+    // again, so it kept showing its id. A few per sync, each at most every 15 seconds.
+    final unnamed = byId.values
+        .where((t) => !t.isInvited && !_hasUsefulThreadTitle(t.title, t.id))
+        .map((t) => t.id)
+        .toList(growable: false);
+    var backfilled = 0;
+    for (final roomId in unnamed) {
       final thread = byId[roomId];
-      if (thread == null || _hasUsefulThreadTitle(thread.title, roomId))
-        continue;
+      if (thread == null || backfilled >= 5) continue;
       final lastTry = _roomStateBackfillAt[roomId];
       if (lastTry != null &&
-          DateTime.now().difference(lastTry) < const Duration(seconds: 30)) {
+          DateTime.now().difference(lastTry) < const Duration(seconds: 15)) {
         continue;
       }
+      backfilled++;
       _roomStateBackfillAt[roomId] = DateTime.now();
       final stateEvents = await _loadRoomStateEvents(roomId);
       if (stateEvents.isEmpty) continue;

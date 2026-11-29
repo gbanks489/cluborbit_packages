@@ -122,8 +122,8 @@ class _EncryptedImageState extends State<_EncryptedImage> {
 // _ImageCollageGrid – 1–4 image collage shown in place of a message bubble
 // ---------------------------------------------------------------------------
 
-/// A multi-image message as one collage, like WhatsApp: a single rounded frame with thin white
-/// lines between the images. 1 image fills it; 2 sit side by side; 3 are one wide on top and two
+/// A multi-image message as one collage, like WhatsApp: a single rounded frame with thin gaps
+/// between the images. 1 image fills it; 2 sit side by side; 3 are one wide on top and two
 /// below; 4 or more are a 2x2 grid with "+N" on the fourth for the rest (same as cluborbit-web).
 class _ImageCollageGrid extends StatelessWidget {
   const _ImageCollageGrid({required this.images, required this.onOpenAt});
@@ -131,7 +131,7 @@ class _ImageCollageGrid extends StatelessWidget {
   final List<_MediaRef> images;
   final ValueChanged<int> onOpenAt;
 
-  static const double _line = 2; // the white grid lines
+  static const double _line = 2; // the gaps between the images
   static const double _radius = 12;
 
   // How big an image can be in the chat: a single one fits within this box keeping its
@@ -150,11 +150,8 @@ class _ImageCollageGrid extends StatelessWidget {
     // A single image keeps its own aspect ratio (scaled down to fit, never cropped) - an unsized
     // Image preserves its ratio within these bounds. Only the loading/error box is a fixed size.
     if (images.length == 1) {
-      Widget box(Widget child) => SizedBox(
-        height: 180,
-        width: _singleMaxWidth,
-        child: child,
-      );
+      Widget box(Widget child) =>
+          SizedBox(height: 180, width: _singleMaxWidth, child: child);
       return ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: _singleMaxWidth,
@@ -199,6 +196,9 @@ class _ImageCollageGrid extends StatelessWidget {
         Widget grid;
         if (images.length == 2) {
           grid = Row(
+            // As wide as its images (a Row is otherwise as wide as it can be, which widened
+            // the bubble past the collage).
+            mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(width: half, height: half * 1.2, child: _tile(0)),
               _gridLine(width: _line, height: half * 1.2),
@@ -207,10 +207,14 @@ class _ImageCollageGrid extends StatelessWidget {
           );
         } else if (images.length == 3) {
           grid = Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(width: width, height: half, child: _tile(0)),
               _gridLine(width: width, height: _line),
               Row(
+                // As wide as its images (a Row is otherwise as wide as it can be, which widened
+                // the bubble past the collage).
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(width: half, height: half * 0.75, child: _tile(1)),
                   _gridLine(width: _line, height: half * 0.75),
@@ -222,6 +226,9 @@ class _ImageCollageGrid extends StatelessWidget {
         } else {
           final overflowCount = images.length - 4;
           Widget row(int first) => Row(
+            // As wide as its images (a Row is otherwise as wide as it can be, which widened
+            // the bubble past the collage).
+            mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(width: half, height: half, child: _tile(first)),
               _gridLine(width: _line, height: half),
@@ -236,6 +243,7 @@ class _ImageCollageGrid extends StatelessWidget {
             ],
           );
           grid = Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               row(0),
               _gridLine(width: width, height: _line),
@@ -244,8 +252,8 @@ class _ImageCollageGrid extends StatelessWidget {
           );
         }
 
-        // No backdrop behind the tiles, so transparent images show the chat background; the
-        // white grid lines are drawn explicitly between them.
+        // No backdrop behind the tiles, so transparent images (and the gaps between them) show
+        // the bubble or chat background.
         return ClipRRect(
           borderRadius: BorderRadius.circular(_radius),
           child: grid,
@@ -254,12 +262,10 @@ class _ImageCollageGrid extends StatelessWidget {
     );
   }
 
+  // A gap between the images rather than a drawn white line: on a coloured bubble the white
+  // lines looked like they were crossing out the pictures.
   static Widget _gridLine({required double width, required double height}) =>
-      SizedBox(
-        width: width,
-        height: height,
-        child: const ColoredBox(color: Colors.white),
-      );
+      SizedBox(width: width, height: height);
 
   Widget _tile(int index, {int overflowCount = 0}) {
     return GestureDetector(

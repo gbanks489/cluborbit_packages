@@ -99,8 +99,9 @@ class _LinkPreviewData {
 
 /// Text or an icon that reads on [background]: near-black on light colours (e.g. the Light
 /// theme's pale yellow bubble), white on dark ones.
-Color _readableOn(Color background) =>
-    background.computeLuminance() > 0.5 ? const Color(0xFF0F172A) : Colors.white;
+Color _readableOn(Color background) => background.computeLuminance() > 0.5
+    ? const Color(0xFF0F172A)
+    : Colors.white;
 
 class _ChatAppearance {
   const _ChatAppearance({
@@ -130,7 +131,8 @@ class _ChatAppearance {
   Color get myBubbleColor => followTheme
       ? Color.alphaBlend(_theme.highlight.withAlpha(115), _theme.background)
       : _myBubbleColor;
-  Color get otherBubbleColor => followTheme ? _theme.surface : _otherBubbleColor;
+  Color get otherBubbleColor =>
+      followTheme ? _theme.surface : _otherBubbleColor;
   Color get messageTextColor => followTheme ? _theme.text : _messageTextColor;
 
   /// Chats nobody has customised follow the app theme.
@@ -740,14 +742,19 @@ class _ChatScreenState extends State<ChatScreen> {
                   height: 16,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(PlayerUiSignalTheme.text.withAlpha(179)),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      PlayerUiSignalTheme.text.withAlpha(179),
+                    ),
                   ),
                 ),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     'Loading link preview...',
-                    style: TextStyle(color: PlayerUiSignalTheme.text.withAlpha(179), fontSize: 12),
+                    style: TextStyle(
+                      color: PlayerUiSignalTheme.text.withAlpha(179),
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ],
@@ -1578,7 +1585,10 @@ class _ChatScreenState extends State<ChatScreen> {
         await File(path).writeAsBytes(bytes, flush: true);
         // A local file goes through OpenFilex (a content:// share): Android 7+ refuses to hand
         // another app a file:// link, which made url_launcher fail here.
-        final result = await OpenFilex.open(path, type: message.metadata['mimeType']?.toString());
+        final result = await OpenFilex.open(
+          path,
+          type: message.metadata['mimeType']?.toString(),
+        );
         if (result.type != ResultType.done && mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -1891,7 +1901,10 @@ class _ChatScreenState extends State<ChatScreen> {
                 if (showInsideTime)
                   Text(
                     _bubbleTimeLabel(context, message.createdAt),
-                    style: TextStyle(fontSize: 10, color: _appearance.messageTextColor.withAlpha(179)),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: _appearance.messageTextColor.withAlpha(179),
+                    ),
                   ),
                 if (mine)
                   Padding(
@@ -1980,7 +1993,11 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.open_in_new, color: PlayerUiSignalTheme.text.withAlpha(179), size: 16),
+                Icon(
+                  Icons.open_in_new,
+                  color: PlayerUiSignalTheme.text.withAlpha(179),
+                  size: 16,
+                ),
               ],
             ),
           ),
@@ -2067,7 +2084,11 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: PlayerUiSignalTheme.text.withAlpha(16),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.mic, color: PlayerUiSignalTheme.text, size: 19),
+                  child: Icon(
+                    Icons.mic,
+                    color: PlayerUiSignalTheme.text,
+                    size: 19,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -2090,7 +2111,9 @@ class _ChatScreenState extends State<ChatScreen> {
                         child: LinearProgressIndicator(
                           minHeight: 4,
                           value: progress,
-                          backgroundColor: PlayerUiSignalTheme.text.withAlpha(61),
+                          backgroundColor: PlayerUiSignalTheme.text.withAlpha(
+                            61,
+                          ),
                           valueColor: AlwaysStoppedAnimation<Color>(
                             PlayerUiSignalTheme.text.withAlpha(179),
                           ),
@@ -2130,11 +2153,17 @@ class _ChatScreenState extends State<ChatScreen> {
                     height: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      valueColor: AlwaysStoppedAnimation<Color>(PlayerUiSignalTheme.text.withAlpha(179)),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        PlayerUiSignalTheme.text.withAlpha(179),
+                      ),
                     ),
                   )
                 else
-                  Icon(trailingIcon, color: PlayerUiSignalTheme.text.withAlpha(179), size: 18),
+                  Icon(
+                    trailingIcon,
+                    color: PlayerUiSignalTheme.text.withAlpha(179),
+                    size: 18,
+                  ),
               ],
             ),
           ),
@@ -2735,7 +2764,11 @@ class _ChatScreenState extends State<ChatScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.forward, size: 12, color: _appearance.messageTextColor.withAlpha(179)),
+          Icon(
+            Icons.forward,
+            size: 12,
+            color: _appearance.messageTextColor.withAlpha(179),
+          ),
           SizedBox(width: 4),
           Text(
             'Forwarded',
@@ -2839,8 +2872,12 @@ class _ChatScreenState extends State<ChatScreen> {
               decoration: BoxDecoration(
                 color: PlayerUiSignalTheme.text.withAlpha(8),
                 border: Border(
-                  top: BorderSide(color: PlayerUiSignalTheme.text.withAlpha(24)),
-                  bottom: BorderSide(color: PlayerUiSignalTheme.text.withAlpha(24)),
+                  top: BorderSide(
+                    color: PlayerUiSignalTheme.text.withAlpha(24),
+                  ),
+                  bottom: BorderSide(
+                    color: PlayerUiSignalTheme.text.withAlpha(24),
+                  ),
                 ),
               ),
               child: Column(
@@ -3013,11 +3050,18 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.forward, size: 10, color: PlayerUiSignalTheme.text.withAlpha(153)),
+                  Icon(
+                    Icons.forward,
+                    size: 10,
+                    color: PlayerUiSignalTheme.text.withAlpha(153),
+                  ),
                   SizedBox(width: 3),
                   Text(
                     'Forwarded',
-                    style: TextStyle(color: PlayerUiSignalTheme.text.withAlpha(153), fontSize: 10),
+                    style: TextStyle(
+                      color: PlayerUiSignalTheme.text.withAlpha(153),
+                      fontSize: 10,
+                    ),
                   ),
                 ],
               ),
@@ -3065,7 +3109,10 @@ class _ChatScreenState extends State<ChatScreen> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     // Like the reply's name above: readable on the Light theme's bubbles too.
-                    style: TextStyle(fontSize: 12, color: PlayerUiSignalTheme.text.withAlpha(179)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: PlayerUiSignalTheme.text.withAlpha(179),
+                    ),
                   ),
                 ),
               ],
@@ -3075,7 +3122,10 @@ class _ChatScreenState extends State<ChatScreen> {
               replyBody.isEmpty ? 'Original message' : replyBody,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12, color: PlayerUiSignalTheme.text.withAlpha(179)),
+              style: TextStyle(
+                fontSize: 12,
+                color: PlayerUiSignalTheme.text.withAlpha(179),
+              ),
             ),
         ],
       ),
@@ -3118,7 +3168,38 @@ class _ChatScreenState extends State<ChatScreen> {
         .map((m) => (m.metadata['caption'] as String?) ?? '')
         .firstWhere((value) => value.isNotEmpty, orElse: () => '');
 
-    final stamp = (showInsideTime || mine)
+    // An image always shows its time - grouping it with the message before it (as text
+    // bubbles are) left a photo with no time at all. With a caption it ends the caption line,
+    // like a text message; without one it's on a dark pill over the image's corner.
+    showInsideTime = true;
+    final hasCaption = caption.isNotEmpty;
+    final captionStamp = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          _bubbleTimeLabel(context, message.createdAt),
+          style: TextStyle(
+            fontSize: 10,
+            color: _appearance.messageTextColor.withAlpha(179),
+          ),
+        ),
+        if (mine)
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: _SignalReceiptTicks(
+              isSent: _messageHasServerAck(message),
+              showReceivedCircle: _messageShowsReceivedCircle(message),
+              isRead: effectiveReadCount > 0,
+              isFailed: _messageIsFailed(message),
+            ),
+          ),
+      ],
+    );
+    // A collage's width (see _ImageCollageGrid): the bubble's, less its 3px padding, at most
+    // 260 - less the caption's own 6px padding each side.
+    final collageCaptionWidth =
+        min(MediaQuery.of(context).size.width * 0.74 - 6, 260.0) - 12;
+    final stamp = (showInsideTime || mine) && !hasCaption
         ? Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
@@ -3151,7 +3232,6 @@ class _ChatScreenState extends State<ChatScreen> {
     // Only a captioned image gets a chat bubble (bubbles are for text); an uncaptioned one sits
     // straight on the chat background, so a transparent image shows through to it. The time and
     // ticks sit on a small dark pill over the image's corner so they stay readable on any picture.
-    final hasCaption = caption.isNotEmpty;
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: MediaQuery.of(context).size.width * 0.74,
@@ -3193,13 +3273,38 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             if (hasCaption)
               Padding(
-                padding: const EdgeInsets.fromLTRB(7, 5, 7, 4),
-                child: Text(
-                  caption,
-                  style: TextStyle(
-                    color: _appearance.messageTextColor,
-                    fontSize: 14,
-                    fontFamily: _appearance.messageFontFamily,
+                padding: const EdgeInsets.fromLTRB(6, 3, 6, 2),
+                // The caption, with the time and ticks at the bottom right like a text message:
+                // an invisible copy of them ends the text so the last line leaves room, and the
+                // real ones sit in that corner. A collage's caption spans its width, so the time
+                // lines up with the images' right edge.
+                child: SizedBox(
+                  width: thumbImages.length > 1 ? collageCaptionWidth : null,
+                  child: Stack(
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          text: caption,
+                          children: [
+                            WidgetSpan(
+                              child: Opacity(
+                                opacity: 0,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: captionStamp,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        style: TextStyle(
+                          color: _appearance.messageTextColor,
+                          fontSize: 14,
+                          fontFamily: _appearance.messageFontFamily,
+                        ),
+                      ),
+                      Positioned(right: 0, bottom: 2, child: captionStamp),
+                    ],
                   ),
                 ),
               ),
@@ -3834,7 +3939,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                             ),
                                             style: TextStyle(
                                               fontSize: 11,
-                                              color: PlayerUiSignalTheme.text.withAlpha(138),
+                                              color: PlayerUiSignalTheme.text
+                                                  .withAlpha(138),
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
@@ -3945,7 +4051,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                             ),
                                             style: TextStyle(
                                               fontSize: 11,
-                                              color: PlayerUiSignalTheme.text.withAlpha(138),
+                                              color: PlayerUiSignalTheme.text
+                                                  .withAlpha(138),
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
@@ -4160,7 +4267,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                                     ),
                                                     style: TextStyle(
                                                       fontSize: 10,
-                                                      color: _appearance.messageTextColor.withAlpha(179),
+                                                      color: _appearance
+                                                          .messageTextColor
+                                                          .withAlpha(179),
                                                     ),
                                                   ),
                                                 ),
@@ -4306,7 +4415,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                           ),
                                           style: TextStyle(
                                             fontSize: 11,
-                                            color: PlayerUiSignalTheme.text.withAlpha(138),
+                                            color: PlayerUiSignalTheme.text
+                                                .withAlpha(138),
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -4408,7 +4518,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        color: PlayerUiSignalTheme.text.withAlpha(179),
+                                        color: PlayerUiSignalTheme.text
+                                            .withAlpha(179),
                                         fontSize: 12,
                                       ),
                                     ),
@@ -4419,7 +4530,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                 onPressed: _cancelEditing,
                                 icon: Icon(
                                   Icons.close,
-                                  color: PlayerUiSignalTheme.text.withAlpha(179),
+                                  color: PlayerUiSignalTheme.text.withAlpha(
+                                    179,
+                                  ),
                                 ),
                               ),
                             ],
@@ -4468,7 +4581,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                     Text(
                                       'Replying to ${replyTo.senderName}',
                                       style: TextStyle(
-                                        color: PlayerUiSignalTheme.text.withAlpha(179),
+                                        color: PlayerUiSignalTheme.text
+                                            .withAlpha(179),
                                         fontSize: 11,
                                       ),
                                     ),
@@ -4490,7 +4604,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                 onPressed: controller.clearReplyTarget,
                                 icon: Icon(
                                   Icons.close,
-                                  color: PlayerUiSignalTheme.text.withAlpha(179),
+                                  color: PlayerUiSignalTheme.text.withAlpha(
+                                    179,
+                                  ),
                                 ),
                               ),
                             ],
@@ -4505,7 +4621,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           decoration: BoxDecoration(
                             border: Border(
                               top: BorderSide(
-                                color: PlayerUiSignalTheme.text.withValues(alpha: 0.06),
+                                color: PlayerUiSignalTheme.text.withValues(
+                                  alpha: 0.06,
+                                ),
                               ),
                             ),
                           ),
@@ -4556,7 +4674,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                     minHeight: _ComposerIconButton.size,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: PlayerUiSignalTheme.text.withValues(alpha: 0.05),
+                                    color: PlayerUiSignalTheme.text.withValues(
+                                      alpha: 0.05,
+                                    ),
                                     borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
                                       color: composerFocused
@@ -4610,7 +4730,8 @@ class _ChatScreenState extends State<ChatScreen> {
                                               fontFamily:
                                                   _appearance.messageFontFamily,
                                               fontSize: 14,
-                                              color: PlayerUiSignalTheme.textMuted,
+                                              color:
+                                                  PlayerUiSignalTheme.textMuted,
                                             ),
                                           ),
                                           onChanged: (value) {
@@ -4658,7 +4779,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                         ? Icons.check_rounded
                                         : Icons.send_rounded,
                                     fillColor: _appearance.myBubbleColor,
-                                    iconColor: _readableOn(_appearance.myBubbleColor),
+                                    iconColor: _readableOn(
+                                      _appearance.myBubbleColor,
+                                    ),
                                     onPressed: value.text.trim().isEmpty
                                         ? null
                                         : () async {
@@ -4824,7 +4947,11 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: PlayerUiSignalTheme.text.withAlpha(18),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.add, size: 20, color: PlayerUiSignalTheme.text),
+                  child: Icon(
+                    Icons.add,
+                    size: 20,
+                    color: PlayerUiSignalTheme.text,
+                  ),
                 ),
               ),
             ],
@@ -5182,7 +5309,9 @@ class _ChatScreenState extends State<ChatScreen> {
         if (!mounted) return;
         if (!sent) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Could not send photo. Please try again.')),
+            const SnackBar(
+              content: Text('Could not send photo. Please try again.'),
+            ),
           );
           return;
         }
@@ -5212,7 +5341,9 @@ class _ChatScreenState extends State<ChatScreen> {
         if (!mounted) return;
         if (!sent) {
           messenger.showSnackBar(
-            const SnackBar(content: Text('Could not send video. Please try again.')),
+            const SnackBar(
+              content: Text('Could not send video. Please try again.'),
+            ),
           );
           return;
         }
@@ -5313,9 +5444,9 @@ class _ChatScreenState extends State<ChatScreen> {
       label: pick.label,
     );
     if (!sent && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not send location.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not send location.')));
     }
   }
 
@@ -5338,13 +5469,15 @@ class _ChatScreenState extends State<ChatScreen> {
       rawBody: pick.bracketBody,
     );
     if (!sent && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not send contact.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Could not send contact.')));
     }
   }
 
-  Future<_LocationPick?> _showLocationComposerSheet(BuildContext context) async {
+  Future<_LocationPick?> _showLocationComposerSheet(
+    BuildContext context,
+  ) async {
     return showModalBottomSheet<_LocationPick>(
       context: context,
       isScrollControlled: true,
@@ -5428,7 +5561,9 @@ class _ComposerIconButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           side: solid
               ? BorderSide.none
-              : BorderSide(color: PlayerUiSignalTheme.text.withValues(alpha: 0.08)),
+              : BorderSide(
+                  color: PlayerUiSignalTheme.text.withValues(alpha: 0.08),
+                ),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -5604,7 +5739,10 @@ class _VoiceRecorderDialogState extends State<_VoiceRecorderDialog> {
           ),
           IconButton(
             onPressed: _busy ? null : _cancelRecording,
-            icon: Icon(Icons.close, color: PlayerUiSignalTheme.text.withAlpha(179)),
+            icon: Icon(
+              Icons.close,
+              color: PlayerUiSignalTheme.text.withAlpha(179),
+            ),
           ),
         ],
       ),
@@ -5743,9 +5881,7 @@ class _ForwardChatPickerScreenState extends State<_ForwardChatPickerScreen> {
           'Forward message',
           style: TextStyle(color: PlayerUiSignalTheme.primaryDarkColor),
         ),
-        iconTheme: IconThemeData(
-          color: PlayerUiSignalTheme.primaryDarkColor,
-        ),
+        iconTheme: IconThemeData(color: PlayerUiSignalTheme.primaryDarkColor),
       ),
       body: Column(
         children: [
@@ -5777,7 +5913,9 @@ class _ForwardChatPickerScreenState extends State<_ForwardChatPickerScreen> {
                 ? Center(
                     child: Text(
                       'No chats found',
-                      style: TextStyle(color: PlayerUiSignalTheme.text.withAlpha(179)),
+                      style: TextStyle(
+                        color: PlayerUiSignalTheme.text.withAlpha(179),
+                      ),
                     ),
                   )
                 : ListView.builder(
@@ -5809,7 +5947,9 @@ class _ForwardChatPickerScreenState extends State<_ForwardChatPickerScreen> {
                                 thread.title,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(color: PlayerUiSignalTheme.text),
+                                style: TextStyle(
+                                  color: PlayerUiSignalTheme.text,
+                                ),
                               ),
                             ),
                             if (thread.unreadCount > 0)
@@ -5842,7 +5982,11 @@ class _ForwardChatPickerScreenState extends State<_ForwardChatPickerScreen> {
                                 thread.lastMessage!,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(color: PlayerUiSignalTheme.text.withAlpha(179)),
+                                style: TextStyle(
+                                  color: PlayerUiSignalTheme.text.withAlpha(
+                                    179,
+                                  ),
+                                ),
                               ),
                         trailing: Icon(
                           selected
@@ -6039,7 +6183,9 @@ class _CallSessionScreenState extends State<_CallSessionScreen> {
                         const SizedBox(height: 8),
                         Text(
                           _snapshot.remoteDisplayName ?? widget.chatTitle,
-                          style: TextStyle(color: PlayerUiSignalTheme.text.withAlpha(179)),
+                          style: TextStyle(
+                            color: PlayerUiSignalTheme.text.withAlpha(179),
+                          ),
                         ),
                       ],
                     ),
@@ -6218,7 +6364,10 @@ class _CallSessionScreenState extends State<_CallSessionScreen> {
                           nav.pop();
                         }
                       },
-                      icon: Icon(Icons.call_end, color: PlayerUiSignalTheme.text),
+                      icon: Icon(
+                        Icons.call_end,
+                        color: PlayerUiSignalTheme.text,
+                      ),
                     ),
                   ),
                   CircleAvatar(
@@ -6342,7 +6491,9 @@ class _ChatCustomizationScreenState extends State<_ChatCustomizationScreen> {
           color: color,
           shape: BoxShape.circle,
           border: Border.all(
-            color: selected ? PlayerUiSignalTheme.text : PlayerUiSignalTheme.text.withAlpha(61),
+            color: selected
+                ? PlayerUiSignalTheme.text
+                : PlayerUiSignalTheme.text.withAlpha(61),
             width: selected ? 2.2 : 1,
           ),
         ),
@@ -6360,9 +6511,7 @@ class _ChatCustomizationScreenState extends State<_ChatCustomizationScreen> {
           'Customize chat',
           style: TextStyle(color: PlayerUiSignalTheme.primaryDarkColor),
         ),
-        iconTheme: IconThemeData(
-          color: PlayerUiSignalTheme.primaryDarkColor,
-        ),
+        iconTheme: IconThemeData(color: PlayerUiSignalTheme.primaryDarkColor),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(_draft),
@@ -6375,7 +6524,10 @@ class _ChatCustomizationScreenState extends State<_ChatCustomizationScreen> {
         children: [
           Text(
             'Colors',
-            style: TextStyle(color: PlayerUiSignalTheme.text, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: PlayerUiSignalTheme.text,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -6384,9 +6536,8 @@ class _ChatCustomizationScreenState extends State<_ChatCustomizationScreen> {
               ChoiceChip(
                 selected: _draft.followTheme,
                 label: const Text('Match app theme'),
-                onSelected: (_) => setState(
-                  () => _draft = _draft.copyWith(followTheme: true),
-                ),
+                onSelected: (_) =>
+                    setState(() => _draft = _draft.copyWith(followTheme: true)),
               ),
               ChoiceChip(
                 selected: !_draft.followTheme,
@@ -6407,54 +6558,67 @@ class _ChatCustomizationScreenState extends State<_ChatCustomizationScreen> {
           if (_draft.followTheme)
             Text(
               'Bubbles and text use your app theme colors and change with it.',
-              style: TextStyle(color: PlayerUiSignalTheme.textMuted, fontSize: 12),
+              style: TextStyle(
+                color: PlayerUiSignalTheme.textMuted,
+                fontSize: 12,
+              ),
             ),
           const SizedBox(height: 10),
           if (!_draft.followTheme) ...[
-          Text(
-            'My bubble color',
-            style: TextStyle(color: PlayerUiSignalTheme.text, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            children: _palette
-                .map(
-                  (color) => _buildColorSwatch(
-                    color: color,
-                    selected:
-                        _draft.myBubbleColor.toARGB32() == color.toARGB32(),
-                    onTap: () => setState(
-                      () => _draft = _draft.copyWith(myBubbleColor: color),
+            Text(
+              'My bubble color',
+              style: TextStyle(
+                color: PlayerUiSignalTheme.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              children: _palette
+                  .map(
+                    (color) => _buildColorSwatch(
+                      color: color,
+                      selected:
+                          _draft.myBubbleColor.toARGB32() == color.toARGB32(),
+                      onTap: () => setState(
+                        () => _draft = _draft.copyWith(myBubbleColor: color),
+                      ),
                     ),
-                  ),
-                )
-                .toList(growable: false),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            'Other user bubble color',
-            style: TextStyle(color: PlayerUiSignalTheme.text, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            children: _palette
-                .map(
-                  (color) => _buildColorSwatch(
-                    color: color,
-                    selected:
-                        _draft.otherBubbleColor.toARGB32() == color.toARGB32(),
-                    onTap: () => setState(
-                      () => _draft = _draft.copyWith(otherBubbleColor: color),
+                  )
+                  .toList(growable: false),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Other user bubble color',
+              style: TextStyle(
+                color: PlayerUiSignalTheme.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              children: _palette
+                  .map(
+                    (color) => _buildColorSwatch(
+                      color: color,
+                      selected:
+                          _draft.otherBubbleColor.toARGB32() ==
+                          color.toARGB32(),
+                      onTap: () => setState(
+                        () => _draft = _draft.copyWith(otherBubbleColor: color),
+                      ),
                     ),
-                  ),
-                )
-                .toList(growable: false),
-          ),
-          const SizedBox(height: 10),
+                  )
+                  .toList(growable: false),
+            ),
+            const SizedBox(height: 10),
           ],
           Text(
             'Message font',
-            style: TextStyle(color: PlayerUiSignalTheme.text, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: PlayerUiSignalTheme.text,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -6474,30 +6638,37 @@ class _ChatCustomizationScreenState extends State<_ChatCustomizationScreen> {
           ),
           const SizedBox(height: 10),
           if (!_draft.followTheme) ...[
-          Text(
-            'Message font color',
-            style: TextStyle(color: PlayerUiSignalTheme.text, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            children: _palette
-                .map(
-                  (color) => _buildColorSwatch(
-                    color: color,
-                    selected:
-                        _draft.messageTextColor.toARGB32() == color.toARGB32(),
-                    onTap: () => setState(
-                      () => _draft = _draft.copyWith(messageTextColor: color),
+            Text(
+              'Message font color',
+              style: TextStyle(
+                color: PlayerUiSignalTheme.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              children: _palette
+                  .map(
+                    (color) => _buildColorSwatch(
+                      color: color,
+                      selected:
+                          _draft.messageTextColor.toARGB32() ==
+                          color.toARGB32(),
+                      onTap: () => setState(
+                        () => _draft = _draft.copyWith(messageTextColor: color),
+                      ),
                     ),
-                  ),
-                )
-                .toList(growable: false),
-          ),
-          const SizedBox(height: 10),
+                  )
+                  .toList(growable: false),
+            ),
+            const SizedBox(height: 10),
           ],
           Text(
             'Chat background (online)',
-            style: TextStyle(color: PlayerUiSignalTheme.text, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: PlayerUiSignalTheme.text,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -6683,7 +6854,11 @@ class _ReactionDetailSheetState extends State<_ReactionDetailSheet>
             }
           : null,
       trailing: isMe && reactionEventId.isNotEmpty
-          ? Icon(Icons.close, size: 16, color: PlayerUiSignalTheme.text.withAlpha(97))
+          ? Icon(
+              Icons.close,
+              size: 16,
+              color: PlayerUiSignalTheme.text.withAlpha(97),
+            )
           : null,
       leading: Stack(
         clipBehavior: Clip.none,
